@@ -1,0 +1,64 @@
+RAVOKAI FIGHTERS - MODO ONLINE
+==============================
+
+COMO FUNCIONA
+  - No menu, o botão MODO ONLINE fica embaixo do LUTAR!.
+  - Um jogador toca em CRIAR SALA e recebe um código de 4 números.
+  - O amigo toca em ENTRAR EM UMA SALA e digita o código no teclado da tela.
+  - Cada um luta com o personagem que escolheu no menu. O anfitrião escolhe o mapa.
+  - O celular do ANFITRIÃO calcula a luta inteira e manda a imagem para o convidado (30 vezes por segundo).
+    O convidado manda só os comandos dele.
+  - Entre os dois celulares existe um servidor-ponte (arquivo servidor.py) que só repassa as mensagens.
+    Ele é pequeno e pode rodar de graça.
+
+PASSO 1 - TESTAR EM CASA (mesmo Wi-Fi)
+  1. No computador: instale o Python e rode
+         pip install -r requirements.txt
+         python servidor.py
+  2. Descubra o IP do computador na rede (ex.: 192.168.0.15).
+  3. No script luta_3d.gd, troque a linha SERVER_URL por
+         const SERVER_URL := "ws://192.168.0.15:8765"
+  4. Abra o jogo em dois celulares no mesmo Wi-Fi e teste: um cria a sala, o outro entra.
+
+PASSO 2 - COLOCAR NA INTERNET (servidor grátis no Render)
+  1. Crie uma conta no GitHub e um repositório novo (pode ser pelo celular, pelo site github.com).
+  2. Envie para o repositório os arquivos servidor.py e requirements.txt (botão "Add file > Upload files").
+  3. Crie uma conta em render.com e escolha New > Web Service. Conecte o repositório.
+  4. Configure:
+         Runtime ........ Python
+         Build Command .. pip install -r requirements.txt
+         Start Command .. python servidor.py
+         Plano .......... Free
+  5. Quando terminar, o Render mostra o endereço, tipo  https://ravokai-ponte.onrender.com
+  6. No script luta_3d.gd, troque a linha SERVER_URL por esse endereço, trocando https por wss:
+         const SERVER_URL := "wss://ravokai-ponte.onrender.com"
+  Observação: no plano grátis o Render "dorme" depois de um tempo sem uso. A primeira conexão pode
+  demorar cerca de 1 minuto. Se der "tempo esgotado", espere um pouco e tente de novo.
+  Outras opções: Fly.io, Railway, ou um servidor próprio (qualquer lugar que rode Python com WebSocket).
+
+PASSO 3 - DISTRIBUIR O JOGO PARA AS PESSOAS
+  Todos os jogadores precisam ter o jogo com o MESMO SERVER_URL.
+  1. No Godot: Projeto > Exportar > Adicionar... > Android. É preciso ter instalado os modelos de
+     exportação e um keystore (o Godot ensina no próprio menu de exportação).
+  2. Em Permissões, confirme que "Internet" está marcada.
+  3. Exporte o APK e mande para os amigos (WhatsApp, Drive etc.) ou publique na Google Play
+     (precisa de conta de desenvolvedor).
+  4. Sempre que mudar o jogo, exporte e distribua de novo. Todos devem ter a mesma versão.
+
+COMO JOGAR
+  - Anfitrião: MODO ONLINE > CRIAR SALA > passa o código para o amigo e espera.
+  - Convidado: MODO ONLINE > ENTRAR EM UMA SALA > digita o código > OK.
+  - A luta começa sozinha. A partida é melhor de 3, como no modo normal.
+  - Depois do campeão, os dois voltam ao menu.
+
+LIMITES E CUIDADOS
+  - O anfitrião joga sem atraso. O convidado sente o atraso da internet (o "ping"); em redes ruins pode
+    ficar mais difícil.
+  - É 1 contra 1 e não tem login, ranking nem sala pública. Qualquer pessoa com o código entra na sala.
+  - O servidor-ponte não guarda nada. Se ele cair, as partidas em andamento terminam.
+  - Esse modo foi escrito sem poder ser testado no Godot. Teste primeiro em casa (Passo 1) e me mande
+    prints de qualquer erro.
+
+IDEIAS PARA DEPOIS
+  - Salas públicas e busca de adversário, ranking, amigos, reconexão, chat e espectadores.
+  - Para isso vale trocar o servidor-ponte por um serviço de jogos online (Nakama, Photon, PlayFab).
